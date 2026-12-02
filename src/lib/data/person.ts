@@ -3,7 +3,6 @@ export type PersonDetails = {
   firstName: string;
   lastName: string;
   preferredName: string;
-  dateOfBirth: string;
   gender: string;
   addressLine1: string;
   addressLine2: string;
@@ -31,7 +30,6 @@ export function emptyPerson(): PersonDetails {
     firstName: "",
     lastName: "",
     preferredName: "",
-    dateOfBirth: "",
     gender: genderOptions[0],
     addressLine1: "",
     addressLine2: "",
@@ -60,7 +58,6 @@ export function normalizePerson(person: PersonDetails): PersonDetails {
     firstName: person.firstName.trim(),
     lastName: person.lastName.trim(),
     preferredName: person.preferredName.trim(),
-    dateOfBirth: person.dateOfBirth.trim(),
     addressLine1: person.addressLine1.trim(),
     addressLine2: person.addressLine2.trim(),
     addressLine3: person.addressLine3.trim(),

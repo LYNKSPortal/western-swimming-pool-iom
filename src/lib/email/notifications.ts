@@ -21,7 +21,6 @@ function renderPersonRows(person: PersonDetails): Array<[string, string]> {
     ["First name", person.firstName],
     ["Last name", person.lastName],
     ["Preferred name", person.preferredName],
-    ["Date of birth", person.dateOfBirth],
     ["Gender", person.gender],
     ["Address", address],
     ["Email", person.email],

@@ -73,16 +73,6 @@ export function PersonDetailsFields({ value, onChange, idPrefix }: Props) {
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-2">
-            <Label htmlFor={`${idPrefix}-dob`}>Date of birth</Label>
-            <Input
-              id={`${idPrefix}-dob`}
-              placeholder="DD/MM/YYYY"
-              inputMode="numeric"
-              value={value.dateOfBirth}
-              onChange={(e) => onChange({ dateOfBirth: e.target.value })}
-            />
-          </div>
-          <div className="flex flex-col gap-2">
             <Label htmlFor={`${idPrefix}-gender`}>Gender</Label>
             <Select
               id={`${idPrefix}-gender`}
