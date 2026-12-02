@@ -20,7 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { siteConfig } from "@/lib/data/site";
 import { skillLevelOptions } from "@/lib/data/skill-levels";
-import { emptyPerson, type PersonDetails } from "@/lib/data/person";
+import { ageFromDob, emptyPerson, type PersonDetails } from "@/lib/data/person";
 import { PersonDetailsFields } from "@/components/shared/person-details-fields";
 import { submitLessonEnquiry, type ChildInput } from "@/lib/actions/lesson-enquiry";
 
@@ -33,7 +33,7 @@ const lessonPreferenceOptions = [
 function emptyChild(): ChildInput {
   return {
     name: "",
-    age: "",
+    dateOfBirth: "",
     skillLevel: skillLevelOptions[0].value,
     supportNeeds: "",
     lessonPreference: lessonPreferenceOptions[0].value,
@@ -172,16 +172,21 @@ export function LessonEnquiryForm() {
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <Label htmlFor={`child-age-${index}`} className="text-xs">
-                  Age
+                <Label htmlFor={`child-dob-${index}`} className="text-xs">
+                  Child&apos;s date of birth
                 </Label>
                 <Input
-                  id={`child-age-${index}`}
+                  id={`child-dob-${index}`}
                   inputMode="numeric"
-                  placeholder="e.g. 7"
-                  value={child.age}
-                  onChange={(e) => updateChild(index, { age: e.target.value })}
+                  placeholder="DD/MM/YYYY"
+                  value={child.dateOfBirth}
+                  onChange={(e) => updateChild(index, { dateOfBirth: e.target.value })}
                 />
+                {ageFromDob(child.dateOfBirth) !== null ? (
+                  <p className="text-xs text-muted-foreground">
+                    Age: {ageFromDob(child.dateOfBirth)}
+                  </p>
+                ) : null}
               </div>
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor={`child-skill-${index}`} className="text-xs">

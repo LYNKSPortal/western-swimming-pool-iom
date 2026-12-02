@@ -43,7 +43,12 @@ function formatChildren(children: ChildInput[]) {
   return children
     .map((child, i) => {
       const skillLabel = skillLevelOptions.find((s) => s.value === child.skillLevel)?.label;
-      const details = [child.age ? `age ${child.age}` : null, skillLabel]
+      const dobAge = child.dateOfBirth
+        ? `born ${child.dateOfBirth}${child.age ? ` (age ${child.age})` : ""}`
+        : child.age
+          ? `age ${child.age}`
+          : null;
+      const details = [dobAge, skillLabel]
         .filter(Boolean)
         .join(", ");
       const extra = [

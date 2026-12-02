@@ -2,7 +2,7 @@
 
 import { insertLessonEnquiry } from "@/lib/db/lesson-enquiries";
 import { getLessonBySlug } from "@/lib/data/lessons";
-import { displayName, normalizePerson, type PersonDetails } from "@/lib/data/person";
+import { ageFromDob, displayName, normalizePerson, type PersonDetails } from "@/lib/data/person";
 import { sendLessonEnquiryNotification } from "@/lib/email/notifications";
 
 export type SubmitLessonEnquiryState = {
@@ -16,7 +16,8 @@ function isValidEmail(value: string) {
 
 export type ChildInput = {
   name: string;
-  age: string;
+  dateOfBirth: string;
+  age?: string;
   skillLevel: string;
   supportNeeds?: string;
   lessonPreference?: string;
@@ -61,13 +62,17 @@ export async function submitLessonEnquiry(input: {
   const availability = input.availability.trim();
   const message = input.message.trim();
   const children = input.children
-    .map((child) => ({
-      name: child.name.trim(),
-      age: child.age.trim(),
-      skillLevel: child.skillLevel,
-      supportNeeds: (child.supportNeeds ?? "").trim(),
-      lessonPreference: child.lessonPreference ?? "",
-    }))
+    .map((child) => {
+      const dateOfBirth = child.dateOfBirth.trim();
+      return {
+        name: child.name.trim(),
+        dateOfBirth,
+        age: dateOfBirth ? String(ageFromDob(dateOfBirth) ?? "") : "",
+        skillLevel: child.skillLevel,
+        supportNeeds: (child.supportNeeds ?? "").trim(),
+        lessonPreference: child.lessonPreference ?? "",
+      };
+    })
     .filter((child) => child.name.length > 0);
 
   try {

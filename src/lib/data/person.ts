@@ -52,6 +52,33 @@ export function displayName(person: Pick<PersonDetails, "title" | "firstName" | 
   return [person.title, person.firstName, person.lastName].filter(Boolean).join(" ");
 }
 
+/** Parses a DD/MM/YYYY string into a Date, or null if invalid. */
+export function parseDob(value: string): Date | null {
+  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value.trim());
+  if (!match) return null;
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = Number(match[3]);
+  const date = new Date(year, month - 1, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+    return null;
+  }
+  return date;
+}
+
+/** Age in whole years from a Date of birth, or null when dob is invalid/future. */
+export function ageFromDob(value: string): number | null {
+  const dob = parseDob(value);
+  if (!dob) return null;
+  const now = new Date();
+  let age = now.getFullYear() - dob.getFullYear();
+  const beforeBirthday =
+    now.getMonth() < dob.getMonth() ||
+    (now.getMonth() === dob.getMonth() && now.getDate() < dob.getDate());
+  if (beforeBirthday) age -= 1;
+  return age >= 0 ? age : null;
+}
+
 export function normalizePerson(person: PersonDetails): PersonDetails {
   const normalized: PersonDetails = {
     ...person,
