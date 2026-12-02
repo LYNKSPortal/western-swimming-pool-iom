@@ -28,13 +28,6 @@ function renderPersonRows(person: PersonDetails): Array<[string, string]> {
     ["Phone", person.phone ? `${person.phoneType}: ${person.phone}` : ""],
     ["Additional phones", person.additionalPhones],
   ];
-  if (person.medicalConsent) {
-    rows.push(
-      ["Medical consent", "Yes, consented to medical details being stored"],
-      ["Medical conditions", person.medicalConditions],
-      ["Medical notes", person.medicalNotes]
-    );
-  }
   return rows;
 }
 
