@@ -28,7 +28,7 @@ export type ChildInput = {
 
 export async function submitLessonEnquiry(input: {
   person: PersonDetails;
-  programmeSlug: string;
+  programmeSlug?: string;
   availability: string;
   message: string;
   children: ChildInput[];
@@ -48,7 +48,12 @@ export async function submitLessonEnquiry(input: {
     return { status: "error", message: "Please enter a valid email address." };
   }
 
-  const programme = getLessonBySlug(input.programmeSlug);
+  // Programme selection was removed from the form (it confused people);
+  // enquiries are stored as a general enquiry and staff find out what the
+  // family is after when they call back.
+  const programme = input.programmeSlug
+    ? getLessonBySlug(input.programmeSlug)
+    : { slug: "general", name: "General enquiry" };
   if (!programme) {
     return { status: "error", message: "Please choose a valid programme." };
   }

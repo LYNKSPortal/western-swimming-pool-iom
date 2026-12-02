@@ -15,6 +15,9 @@ export type PersonDetails = {
   phoneType: string;
   phone: string;
   additionalPhones: string;
+  medicalConsent: boolean;
+  medicalConditions: string;
+  medicalNotes: string;
 };
 
 export const titleOptions = ["Mr", "Mrs", "Ms", "Miss", "Dr", "Mx", "Other"];
@@ -39,6 +42,9 @@ export function emptyPerson(): PersonDetails {
     phoneType: phoneTypeOptions[0],
     phone: "",
     additionalPhones: "",
+    medicalConsent: false,
+    medicalConditions: "",
+    medicalNotes: "",
   };
 }
 
@@ -62,6 +68,12 @@ export function normalizePerson(person: PersonDetails): PersonDetails {
     additionalEmails: person.additionalEmails.trim(),
     phone: person.phone.trim(),
     additionalPhones: person.additionalPhones.trim(),
+    medicalConditions: person.medicalConditions.trim(),
+    medicalNotes: person.medicalNotes.trim(),
   };
+  if (!normalized.medicalConsent) {
+    normalized.medicalConditions = "";
+    normalized.medicalNotes = "";
+  }
   return normalized;
 }

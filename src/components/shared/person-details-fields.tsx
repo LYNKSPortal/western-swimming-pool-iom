@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { Select } from "@/components/ui/select";
 import {
   genderOptions,
@@ -202,6 +203,50 @@ export function PersonDetailsFields({ value, onChange, idPrefix }: Props) {
         </div>
       </div>
 
+      <div className="flex flex-col gap-3">
+        <SectionLabel>Medical details</SectionLabel>
+        <label
+          htmlFor={`${idPrefix}-medical-consent`}
+          className="flex items-start gap-3 text-sm text-deep-ink"
+        >
+          <input
+            id={`${idPrefix}-medical-consent`}
+            type="checkbox"
+            checked={value.medicalConsent}
+            onChange={(e) => onChange({ medicalConsent: e.target.checked })}
+            className="mt-0.5 size-4 shrink-0 accent-western-red"
+          />
+          <span>
+            I consent to Western Swimming Pool storing the medical details below so the team can
+            support and accommodate appropriately.
+          </span>
+        </label>
+        {value.medicalConsent ? (
+          <div className="grid gap-4">
+            <div className="flex flex-col gap-2">
+              <Label htmlFor={`${idPrefix}-medical-conditions`}>
+                Medical conditions <span className="text-muted-foreground">(optional)</span>
+              </Label>
+              <Input
+                id={`${idPrefix}-medical-conditions`}
+                placeholder="e.g. asthma, epilepsy, allergies"
+                value={value.medicalConditions}
+                onChange={(e) => onChange({ medicalConditions: e.target.value })}
+              />
+            </div>
+            <div className="flex flex-col gap-2">
+              <Label htmlFor={`${idPrefix}-medical-notes`}>
+                Extra notes <span className="text-muted-foreground">(optional)</span>
+              </Label>
+              <Textarea
+                id={`${idPrefix}-medical-notes`}
+                value={value.medicalNotes}
+                onChange={(e) => onChange({ medicalNotes: e.target.value })}
+              />
+            </div>
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }

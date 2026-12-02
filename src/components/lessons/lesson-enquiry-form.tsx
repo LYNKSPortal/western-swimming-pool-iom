@@ -4,8 +4,6 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import {
   ShieldCheck,
-  Clock,
-  Waves,
   Loader2,
   PartyPopper,
   Phone,
@@ -20,8 +18,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { lessonProgrammes } from "@/lib/data/lessons";
 import { siteConfig } from "@/lib/data/site";
 import { skillLevelOptions } from "@/lib/data/skill-levels";
 import { emptyPerson, type PersonDetails } from "@/lib/data/person";
@@ -47,19 +43,15 @@ function emptyChild(): ChildInput {
 export function LessonEnquiryForm() {
   const [person, setPerson] = useState<PersonDetails>(emptyPerson());
   const [form, setForm] = useState({
-    programme: lessonProgrammes[0]?.slug ?? "",
     availability: "",
     message: "",
   });
+  const [hasAdditionalNeeds, setHasAdditionalNeeds] = useState(false);
   const [children, setChildren] = useState<ChildInput[]>([emptyChild()]);
   const [isPending, startTransition] = useTransition();
   const [result, setResult] = useState<{ status: "success" | "error"; message: string } | null>(
     null
   );
-
-  const programme = lessonProgrammes.find((l) => l.slug === form.programme);
-  const isAdultOnly = programme ? programme.ageGroups.every((g) => g === "adult") : false;
-  const isSpecialNeeds = form.programme === "special-needs-support";
 
   function updateChild(index: number, patch: Partial<ChildInput>) {
     setChildren((prev) => prev.map((child, i) => (i === index ? { ...child, ...patch } : child)));
@@ -79,10 +71,9 @@ export function LessonEnquiryForm() {
 
     const payload = {
       person,
-      programmeSlug: form.programme,
       availability: form.availability,
       message: form.message,
-      children: isAdultOnly ? [] : children,
+      children,
     };
 
     startTransition(async () => {
@@ -134,36 +125,6 @@ export function LessonEnquiryForm() {
           idPrefix="le"
         />
 
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="programme">Programme of interest</Label>
-          <Select
-            id="programme"
-            value={form.programme}
-            onChange={(e) => setForm((f) => ({ ...f, programme: e.target.value }))}
-          >
-            {lessonProgrammes.map((l) => (
-              <option key={l.slug} value={l.slug}>
-                {l.name}
-              </option>
-            ))}
-          </Select>
-        </div>
-
-        {programme ? (
-          <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-ice-blue/40 p-4">
-            <Badge variant="blue">{programme.ageRange}</Badge>
-            <Badge variant="outline" className="gap-1">
-              <Waves className="size-3" /> {programme.pool}
-            </Badge>
-            {programme.schedule ? (
-              <Badge variant="yellow" className="gap-1">
-                <Clock className="size-3" /> {programme.schedule}
-              </Badge>
-            ) : null}
-          </div>
-        ) : null}
-
-        {isAdultOnly ? null : (
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <Label>Child&apos;s details</Label>
@@ -171,7 +132,22 @@ export function LessonEnquiryForm() {
               <Plus className="size-3.5" /> Add another child
             </Button>
           </div>
-          {isSpecialNeeds ? (
+          <label
+            htmlFor="additional-needs"
+            className="flex items-start gap-3 text-sm text-deep-ink"
+          >
+            <input
+              id="additional-needs"
+              type="checkbox"
+              checked={hasAdditionalNeeds}
+              onChange={(e) => setHasAdditionalNeeds(e.target.checked)}
+              className="mt-0.5 size-4 shrink-0 accent-western-red"
+            />
+            <span>
+              One or more children have additional needs we may need to support (optional)
+            </span>
+          </label>
+          {hasAdditionalNeeds ? (
             <p className="rounded-xl bg-ice-blue/40 p-3 text-xs text-muted-foreground">
               We know we&apos;re asking a little more than usual here &mdash; these extra questions
               simply help us make sure we can fully accommodate your child, so they get the best
@@ -223,7 +199,7 @@ export function LessonEnquiryForm() {
                   ))}
                 </Select>
               </div>
-              {isSpecialNeeds ? (
+              {hasAdditionalNeeds ? (
                 <>
                   <div className="flex flex-col gap-1.5">
                     <Label htmlFor={`child-preference-${index}`} className="text-xs">
@@ -270,7 +246,6 @@ export function LessonEnquiryForm() {
             </div>
           ))}
         </div>
-        )}
 
         <div className="flex flex-col gap-2">
           <Label htmlFor="availability">Preferred days / times</Label>
