@@ -3,6 +3,7 @@ import { AlertTriangle, Info } from "lucide-react";
 import { PageHero } from "@/components/shared/page-hero";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { Container } from "@/components/shared/container";
+import { ChristmasTimetable } from "@/components/timetable/christmas-timetable";
 import { TimetableInteractive } from "@/components/timetable/timetable-interactive";
 import { timetableNotices, weekdays, type PoolName } from "@/lib/data/timetable";
 import { formatTime } from "@/lib/timetable-utils";
@@ -33,6 +34,11 @@ export default async function TimetablePage() {
       <Breadcrumbs items={[{ label: "Timetable" }]} />
 
       <Container className="flex flex-col gap-10 py-16">
+        <ChristmasTimetable />
+
+        <h2 className="font-display text-2xl font-bold text-deep-ink">Regular weekly timetable (outside the Christmas holiday period)</h2>
+        <p className="text-sm text-muted-foreground">The weekly schedule below was published for 2 November–22 December 2026. For 23 December–5 January, use the holiday timetable above. Normal opening resumes on 6 January; please check the January timetable before travelling.</p>
+
         <div className="flex flex-col gap-4 rounded-2xl border border-heritage-yellow/50 bg-heritage-yellow/15 p-5 text-sm text-deep-ink sm:flex-row sm:items-start sm:gap-3">
           <div className="flex items-center gap-2 sm:flex-col sm:items-start sm:gap-0">
             <AlertTriangle className="size-5 shrink-0 text-western-red" />

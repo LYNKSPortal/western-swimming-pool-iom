@@ -10,11 +10,11 @@ export function AnnouncementBar() {
           className="mr-1.5 inline-block size-3.5 -translate-y-px align-middle text-heritage-yellow"
           aria-hidden
         />
-        We&apos;re closed on bank holidays, always check our{" "}
-        <Link href="/timetable" className="font-semibold underline underline-offset-2 hover:text-pool-blue">
-          latest timetable
+        Planning a festive swim? View our{" "}
+        <Link href="/timetable#christmas-timetable" className="font-semibold underline underline-offset-2 hover:text-pool-blue">
+          Christmas holiday timetable
         </Link>{" "}
-        and social media for changes.
+        — 23 December 2026–5 January 2027.
       </Container>
     </div>
   );

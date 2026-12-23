@@ -1,4 +1,4 @@
-import { weekdays, type TimetableSession } from "@/lib/data/timetable";
+import { christmasTimetable, weekdays, type PoolName, type TimetableSession } from "@/lib/data/timetable";
 
 export type UpcomingSession = TimetableSession & {
   isToday: boolean;
@@ -31,8 +31,24 @@ export function getUpcomingSessions(
     const dayIndex = (todayIndex + offset) % 7;
     const day = weekdays[dayIndex];
 
-    for (const session of sessions) {
-      if (session.day !== day) continue;
+    const date = new Date(now);
+    date.setDate(date.getDate() + offset);
+    const dateKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    const holiday = christmasTimetable.find((entry) => entry.date === dateKey);
+    const daySessions: TimetableSession[] = holiday
+      ? holiday.hours
+        ? (["Main Pool", "Leisure Pool"] as PoolName[]).map((pool) => ({
+            id: `${dateKey}-${pool}`,
+            pool,
+            day,
+            label: "Holiday swimming",
+            start: pool === "Main Pool" ? holiday.hours!.main : holiday.hours!.leisure,
+            end: holiday.hours!.end,
+          }))
+        : []
+      : sessions.filter((session) => session.day === day);
+
+    for (const session of daySessions) {
       if (offset === 0 && toMinutes(session.end) <= nowMinutes) continue;
       all.push({ ...session, isToday: offset === 0, daysAway: offset });
     }
